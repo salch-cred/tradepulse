@@ -1,4 +1,4 @@
-# TradePulse — World trade explorer
+# Flevyo — World trade explorer
 
 Open `index.html` in a modern browser. No install, keys, hosting or payment. Drag the globe to rotate it or switch to 2D. The animated arc is an illustrative connection, not a vessel position. Keep the JavaScript files alongside the HTML. The NGA World Port Index directory and World Bank economic data are embedded snapshots. Use tools/refresh_ports.py and tools/refresh_markets.py to rebuild them. Frankfurter supplies dated reference rates for supported currencies; rates may be cached. Enabling weather sends route endpoint coordinates and hub coordinates to Open-Meteo every 15 minutes, not your listings. Unknown ports use a country reference point. See https://open-meteo.com/en/terms before commercial use. MIT licensed.
 
