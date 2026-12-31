@@ -6,9 +6,9 @@ with sync_playwright() as p:
     page = browser.new_page(offline=True)
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
-    page.goto((root/'index.html').as_uri())
+    page.goto((root/'explorer.html').as_uri())
     script = root/'markets.js'
-    if script.exists(): page.add_script_tag(path=str(script))
+    if not page.locator('#markets').count(): page.add_script_tag(path=str(script))
     print(page.evaluate('[Object.keys(C).length,route.a,route.b]'))
     assert page.locator('.layout + #markets').count() == 1
     origin = page.evaluate('C[route.a][0]')

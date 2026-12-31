@@ -2,6 +2,10 @@
 
 Open `index.html` in a modern browser. No install, keys, hosting or payment. Drag the globe to rotate it or switch to 2D. The animated arc is an illustrative connection, not a vessel position. Keep the JavaScript files alongside the HTML. The NGA World Port Index directory and World Bank economic data are embedded snapshots. Use tools/refresh_ports.py and tools/refresh_markets.py to rebuild them. Frankfurter supplies dated reference rates for supported currencies; rates may be cached. Enabling weather sends route endpoint coordinates and hub coordinates to Open-Meteo every 15 minutes, not your listings. Unknown ports use a country reference point. See https://open-meteo.com/en/terms before commercial use. MIT licensed.
 
+## Photography
+
+The 12 illustrative shipping photographs are from Pexels, not specific route locations. Each numeric WebP filename is the photo ID at `https://www.pexels.com/photo/ID/`. The gallery links back to the originals. [Pexels license](https://www.pexels.com/license/) applies instead of MIT. Italiana uses the included OFL license. Pinterest links open a user-controlled save dialog.
+
 ## Shipment worksheet
 
 Keep `desk.js` beside `index.html`. Enter two quotes, marking included charges as zero. Unknown charges block comparison. Check the last free date against the carrier contract before estimating flat-rate calendar-day costs. Use Print / PDF for a record. Clear the worksheet between shipments; one worksheet per country pair and currency stays in browser storage, outside JSON backups.

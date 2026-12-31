@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     b=p.chromium.launch(channel='chrome')
     t=b.new_page(); errors=[]; t.on('pageerror',lambda e:errors.append(str(e)))
-    t.goto(Path(__file__).with_name('index.html').as_uri());t.on('dialog',lambda d:d.accept())
+    t.goto(Path(__file__).with_name('explorer.html').as_uri());t.on('dialog',lambda d:d.accept())
     assert t.is_disabled('#useA')
     for x in 'AB':
         for i in range(6): t.fill(f'#q{x}{i}',str(100 if x=='A' else 200))
