@@ -10,7 +10,7 @@ with sync_playwright() as p:
     script = root/'markets.js'
     if not page.locator('#markets').count(): page.add_script_tag(path=str(script))
     print(page.evaluate('[Object.keys(C).length,route.a,route.b]'))
-    assert page.locator('.layout + #markets').count() == 1
+    assert page.locator('.layout ~ #markets').count() == 1
     origin = page.evaluate('C[route.a][0]')
     page.click('#swap')
     assert page.locator('#markets h3').last.inner_text().endswith(origin)

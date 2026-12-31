@@ -6,6 +6,10 @@ Open `index.html` in a modern browser. No install, keys, hosting or payment. Dra
 
 The 12 illustrative shipping photographs are from Pexels, not specific route locations. Each numeric WebP filename is the photo ID at `https://www.pexels.com/photo/ID/`.  [Pexels license](https://www.pexels.com/license/) applies instead of MIT. The moving ship is isolated from Pexels photo 1554646. Italiana and Manrope use the included OFL licenses. Hugeicons Free 4.5.2 icons are distributed under the included MIT notice.
 
+## Port calls
+
+Open `explorer.html#calls` to plan up to 500 calls in UTC. Names are manually entered; use consistent port and berth labels for overlap detection. Departed calls release the slot. Overdue indicators use your device clock, not AIS. Export a separate port plan before switching devices. This is not a booking or dispatch system.
+
 ## Shipment worksheet
 
 Keep `desk.js` beside `index.html`. Enter two quotes, marking included charges as zero. Unknown charges block comparison. Check the last free date against the carrier contract before estimating flat-rate calendar-day costs. Use Print / PDF for a record. Clear the worksheet between shipments; one worksheet per country pair and currency stays in browser storage, outside JSON backups.

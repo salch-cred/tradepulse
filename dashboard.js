@@ -1,7 +1,7 @@
 (()=>{
  const I=window.tpIcons,rail=document.querySelector('.rail'),title=document.querySelector('.title'),brand=document.querySelector('.brand');
  brand.innerHTML=`<svg width="33" height="31" viewBox="0 0 40 36" aria-hidden="true"><path d="M0 8L38 0 33 8 1 15ZM6 17L31 12 26 20 7 24ZM13 26L25 23 20 32 14 34Z" fill="#057461"/></svg>TradePulse`;
- const links=[['atlas','Globe02','Route explorer'],['calc','Calculator01','Landed cost'],['markets','ChartLineData01','Markets'],['fx','MoneyExchange01','Currency'],['desk','ShipmentTracking','Shipment'],['board','Store01','Trade board']];
+ const links=[['atlas','Globe02','Route explorer'],['calc','Calculator01','Landed cost'],['calls','Anchor','Port calls'],['markets','ChartLineData01','Markets'],['fx','MoneyExchange01','Currency'],['desk','ShipmentTracking','Shipment'],['board','Store01','Trade board']];
  rail.setAttribute('role','navigation');rail.setAttribute('aria-label','Workspace');rail.innerHTML=`<div class="railLinks"><small>Workspace</small>${links.map(([id,icon,label])=>`<a href="#${id}">${I[icon]}${label}</a>`).join('')}</div><div id="pinned"><small>Saved routes</small><div id="recent"></div></div><div class="railFoot"><a href="index.html">${I.ArrowLeft01} Home</a></div>`;
  rail.prepend(brand);const nav=document.querySelector('nav');nav.insertAdjacentHTML('afterbegin',`<button id="sideToggle" aria-label="Toggle navigation" aria-expanded="false">${I.Menu01}</button><div class="crumb">Workspace <span>/</span> <strong id="crumb">Route explorer</strong></div>`);
  function close(){document.body.classList.remove('openSide');$('sideToggle').setAttribute('aria-expanded','false')}

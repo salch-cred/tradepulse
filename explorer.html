@@ -243,7 +243,7 @@ if(codes.includes(originCode)&&codes.includes(destCode)&&originCode!==destCode){
  if(route.a!==originCode||route.b!==destCode)change({a:originCode,b:destCode,start:'',end:''});
  history.replaceState(null,'',location.pathname+location.hash);
 }
-</script><script src="ports.js"></script><script>map()</script><script src="weather.js"></script><script src="desk.js"></script><script src="markets.js"></script><script src="fx.js"></script><script src="symbols.js"></script><script src="dashboard.js"></script><script>
+</script><script src="ports.js"></script><script>map()</script><script src="weather.js"></script><script src="desk.js"></script><script src="markets.js"></script><script src="fx.js"></script><script src="symbols.js"></script><script src="calls.js"></script><script src="dashboard.js"></script><script>
 const chapters=Array.from(document.querySelectorAll('.railLinks a'));
 // Navigation highlighting and saved routes are managed by dashboard.js.
 window.addEventListener('load',()=>{const target=chapters.find(a=>a.hash===location.hash);if(target)document.querySelector(target.hash)?.scrollIntoView({behavior:'instant'})});
