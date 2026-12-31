@@ -2,6 +2,14 @@
 
 Open `index.html` in a modern browser. No install, keys, hosting or payment. Drag the globe to rotate it or switch to 2D. The animated arc is an illustrative connection, not a vessel position. Keep `weather.js` alongside the HTML for optional Open-Meteo model estimates at 12 fixed ports. Enabling weather sends those public coordinates to Open-Meteo every 15 minutes, not your listings. See https://open-meteo.com/en/terms before commercial use. MIT licensed.
 
+## Shipment worksheet
+
+Keep `desk.js` beside `index.html`. Enter two quotes, marking included charges as zero. Unknown charges block comparison. Check the last free date against the carrier contract before estimating flat-rate calendar-day costs. Use Print / PDF for a record. Clear the worksheet between shipments; one worksheet per country pair and currency stays in browser storage, outside JSON backups.
+
+## Student maintenance
+
+No server, paid feeds or scheduled jobs are needed. Leave weather off for offline use. Test changes locally with Chrome installed: `uv run --with playwright python test_desk.py`. Check the public site after pushing main. Never commit private quotes. Review hosting and weather terms before commercial use.
+
 ## Try a real trade question
 
 Can a supplier quote meet a buyer's budget after shipping? Select a port, inspect a sample request and compare a supplier price against the buyer's ceiling. Try a higher freight quote to see whether the deal still works. Keep units, currency and delivery terms consistent. Include only expenses not already covered by the supplier quote.
