@@ -1,6 +1,6 @@
 # TradePulse — World trade explorer
 
-Open `index.html` in a modern browser. No install, keys, hosting or payment. The HTML file contains the source, styles and app logic. MIT licensed.
+Open `index.html` in a modern browser. No install, keys, hosting or payment. Drag the globe to rotate it or switch to 2D. The animated arc is an illustrative connection, not a vessel position. Keep `weather.js` alongside the HTML for optional Open-Meteo model estimates at 12 fixed ports. Enabling weather sends those public coordinates to Open-Meteo every 15 minutes, not your listings. See https://open-meteo.com/en/terms before commercial use. MIT licensed.
 
 ## Try a real trade question
 
