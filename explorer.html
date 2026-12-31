@@ -243,9 +243,8 @@ if(codes.includes(originCode)&&codes.includes(destCode)&&originCode!==destCode){
  if(route.a!==originCode||route.b!==destCode)change({a:originCode,b:destCode,start:'',end:''});
  history.replaceState(null,'',location.pathname+location.hash);
 }
-</script><script src="ports.js"></script><script>map()</script><script src="weather.js"></script><script src="desk.js"></script><script src="markets.js"></script><script src="fx.js"></script><script>
-const chapters=Array.from(document.querySelectorAll('.rail a'));
-function markChapter(){let active=chapters[0];for(const a of chapters){const el=document.querySelector(a.hash);if(el&&el.getBoundingClientRect().top<=100)active=a}for(const a of chapters)a.classList.toggle('chosen',a===active)}
-window.addEventListener('scroll',markChapter,{passive:true});markChapter();
+</script><script src="ports.js"></script><script>map()</script><script src="weather.js"></script><script src="desk.js"></script><script src="markets.js"></script><script src="fx.js"></script><script src="symbols.js"></script><script src="dashboard.js"></script><script>
+const chapters=Array.from(document.querySelectorAll('.railLinks a'));
+// Navigation highlighting and saved routes are managed by dashboard.js.
 window.addEventListener('load',()=>{const target=chapters.find(a=>a.hash===location.hash);if(target)document.querySelector(target.hash)?.scrollIntoView({behavior:'instant'})});
 </script></html>

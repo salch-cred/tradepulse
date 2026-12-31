@@ -1,0 +1,25 @@
+(()=>{
+ const I=window.tpIcons,rail=document.querySelector('.rail'),title=document.querySelector('.title'),brand=document.querySelector('.brand');
+ brand.innerHTML=`<svg width="33" height="31" viewBox="0 0 40 36" aria-hidden="true"><path d="M0 8L38 0 33 8 1 15ZM6 17L31 12 26 20 7 24ZM13 26L25 23 20 32 14 34Z" fill="#057461"/></svg>TradePulse`;
+ const links=[['atlas','Globe02','Route explorer'],['calc','Calculator01','Landed cost'],['markets','ChartLineData01','Markets'],['fx','MoneyExchange01','Currency'],['desk','ShipmentTracking','Shipment'],['board','Store01','Trade board']];
+ rail.setAttribute('role','navigation');rail.setAttribute('aria-label','Workspace');rail.innerHTML=`<div class="railLinks"><small>Workspace</small>${links.map(([id,icon,label])=>`<a href="#${id}">${I[icon]}${label}</a>`).join('')}</div><div id="pinned"><small>Saved routes</small><div id="recent"></div></div><div class="railFoot"><a href="index.html">${I.ArrowLeft01} Home</a></div>`;
+ rail.prepend(brand);const nav=document.querySelector('nav');nav.insertAdjacentHTML('afterbegin',`<button id="sideToggle" aria-label="Toggle navigation" aria-expanded="false">${I.Menu01}</button><div class="crumb">Workspace <span>/</span> <strong id="crumb">Route explorer</strong></div>`);
+ function close(){document.body.classList.remove('openSide');$('sideToggle').setAttribute('aria-expanded','false')}
+ $('sideToggle').onclick=()=>{$('sideToggle').setAttribute('aria-expanded',document.body.classList.toggle('openSide'))};rail.onclick=e=>{if(e.target.closest('a,button'))close()};document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ document.querySelector('main').addEventListener('click',close);
+ const spy=()=>{let label=links[0][2];for(const [id,,name] of links){if($(id)?.getBoundingClientRect().top<100||id==='board'&&innerHeight+scrollY>=document.documentElement.scrollHeight-2)label=name}text('crumb',label);for(const a of rail.querySelectorAll('.railLinks a'))a.classList.toggle('chosen',a.textContent===label)};
+ window.addEventListener("load",()=>{const h=$("fx")?.querySelector("h2");if(h&&!h.querySelector("svg"))h.insertAdjacentHTML("afterbegin",I.MoneyExchange01)});window.addEventListener('scroll',spy,{passive:true});spy();
+ title.querySelector('h1').remove();title.prepend(Object.assign(document.createElement('h1'),{id:'headingRoute'}));title.insertAdjacentHTML('beforeend',`<button id="pin" aria-label="Save or unsave this route">${I.Bookmark01} Save route</button>`);
+ const storageKey='tp.routes.1';let pins=[];try{pins=JSON.parse(localStorage.getItem(storageKey)||'[]').filter(validRoute).slice(0,6)}catch{}
+ const equal=r=>same(route,r)&&r.start===route.start&&r.end===route.end;
+ function refresh(){const h=$('headingRoute');h.textContent=C[route.a][0];h.insertAdjacentHTML('beforeend',I.ArrowRight01);h.append(C[route.b][0]);const pinned=pins.some(equal);$('pin').innerHTML=I.Bookmark01+(pinned?' Unsave':' Save route');$('pin').setAttribute('aria-pressed',pinned);
+ const slot=$('recent');slot.replaceChildren();if(!pins.length)slot.textContent='Save a route to reopen it here.';
+ pins.forEach(r=>{const b=document.createElement('button');b.textContent=r.a+' → '+r.b;b.title=lane(r);const info=document.createElement('span');info.textContent=[r.start||C[r.a][0],r.end||C[r.b][0]].join(' / ');b.append(info);b.onclick=()=>{change(r);location.hash='atlas';window.scrollTo(0,0)};slot.append(b)})}
+ $('pin').onclick=()=>{pins=pins.some(equal)?pins.filter(r=>!equal(r)):[{...route},...pins].slice(0,6);try{localStorage.setItem(storageKey,JSON.stringify(pins))}catch{note('Saved in this tab only.')}refresh()};
+ new MutationObserver(refresh).observe($('route'),{childList:true});refresh();
+ $('result').insertAdjacentHTML('afterend','<div id="parts"></div>');
+ function breakdown(){const el=$('parts');el.replaceChildren();if(!$('numbers').checkValidity())return;const [p,q,f,i,d,t,o]=fields.map((_,j)=>+$('n'+j).value),base=p*q+f+i,total=base*(1+d/100)*(1+t/100)+o;if(!total)return;
+ const vals=[p*q,f+i,total-base],labels=['Goods','Freight + insurance','Taxes + fees'];const bar=document.createElement('div');bar.className='bars';el.append(bar);vals.forEach((v,j)=>{const color=['#087563','#69b4cd','#dd944a'][j],seg=document.createElement('i');seg.style.cssText=`width:${100*v/total}%;background:${color}`;bar.append(seg);const row=document.createElement('div');row.className='part';row.innerHTML=`<i style="background:${color}"></i>${labels[j]}<b>${fmt(v)}</b>`;el.append(row)})}
+ new MutationObserver(breakdown).observe($('result'),{childList:true});breakdown();
+ for(const [id,icon] of [['markets','ChartLineData01'],['fx','MoneyExchange01'],['desk','ShipmentTracking'],['board','Store01']]){const h=$(id)?.querySelector('h2');if(h&&!h.querySelector('svg'))h.insertAdjacentHTML('afterbegin',I[icon])}
+})();

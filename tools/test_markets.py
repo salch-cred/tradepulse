@@ -15,7 +15,7 @@ with sync_playwright() as p:
     page.click('#swap')
     assert page.locator('#markets h3').last.inner_text().endswith(origin)
     page.evaluate("route.a='US';route.b='AQ';document.querySelector('#route').textContent='test'")
-    assert page.locator('#markets svg').count() == 5
+    assert page.locator('#markets svg:not(h2 svg)').count() == 5
     assert page.locator('#markets').inner_text().count('Unavailable') == 5
     print(page.locator('#markets').inner_text()[:240])
     print(page.evaluate('''async()=>{const counts=[];for(const id of Object.keys(C)){route.a=id;document.querySelector('#route').textContent=id;await Promise.resolve();const card=document.querySelector('#markets article');if(!card.querySelector('h3').textContent.endsWith(C[id][0]))throw Error(id);counts.push(card.querySelectorAll('time').length)}return [counts.filter(Boolean).length,counts.filter(x=>x===5).length]}'''))
