@@ -6,6 +6,10 @@ Open `index.html` in a modern browser. No install, keys, hosting or payment. Dra
 
 The 12 illustrative shipping photographs are from Pexels, not specific route locations. Each numeric WebP filename is the photo ID at `https://www.pexels.com/photo/ID/`.  [Pexels license](https://www.pexels.com/license/) applies instead of MIT. The moving ship is isolated from Pexels photo 1554646. Italiana and Manrope use the included OFL licenses. Hugeicons Free 4.5.2 icons are distributed under the included MIT notice.
 
+## Quotes and shipments
+
+Open `explorer.html#jobs`. Select a route before creating a quote. Enter whole-shipment charges and direct costs in one currency, to two decimals. Gross margin excludes unentered expenses. The customer PDF omits internal costs, contacts and notes. Job stages are manual. Export jobs separately: the unencrypted file includes contacts and costs, so keep it private. Browser storage is not a multi-user database. Test with `uv run --with playwright --with pymupdf python tools/test_jobs.py`.
+
 ## Port calls
 
 Open `explorer.html#calls` to plan up to 500 calls in UTC. Names are manually entered; use consistent port and berth labels for overlap detection. Departed calls release the slot. Overdue indicators use your device clock, not AIS. Export a separate port plan before switching devices. This is not a booking or dispatch system.
