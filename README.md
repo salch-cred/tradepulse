@@ -4,7 +4,7 @@ Open `index.html` in a modern browser. No install, keys, hosting or payment. Dra
 
 ## Photography
 
-The 12 illustrative shipping photographs are from Pexels, not specific route locations. Each numeric WebP filename is the photo ID at `https://www.pexels.com/photo/ID/`. The gallery links back to the originals. [Pexels license](https://www.pexels.com/license/) applies instead of MIT. Italiana uses the included OFL license. Pinterest links open a user-controlled save dialog.
+The 12 illustrative shipping photographs are from Pexels, not specific route locations. Each numeric WebP filename is the photo ID at `https://www.pexels.com/photo/ID/`. The gallery links back to the originals. [Pexels license](https://www.pexels.com/license/) applies instead of MIT. The moving ship is isolated from Pexels photo 1554646. Italiana and Manrope use the included OFL licenses. Pinterest links open a user-controlled save dialog.
 
 ## Shipment worksheet
 
