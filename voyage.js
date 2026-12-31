@@ -1,0 +1,18 @@
+(()=>{
+const hero=document.querySelector('header'),pause=hero.querySelector('button'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const stages=[['2226458','At the quay','Choose a departure port and trace the crossing.','Explore ports','explorer.html'],['799091','Under way','Compare the economies on either side of the route.','Compare markets','explorer.html#markets'],['753331','After arrival','Check handling charges and the cost of a delay.','Check a quote','explorer.html#desk']];
+const voyage=document.createElement('article');voyage.id='voyage';voyage.innerHTML=`<div class="scene"><div class="frames">${stages.map(([id])=>`<img loading="lazy" alt="" src="assets/${id}.webp">`).join('')}</div><div class="story"><small>TRADEPULSE &nbsp; / &nbsp; THE VOYAGE</small>${stages.map(([,title,copy,label,url],i)=>`<div class="chapter" ${i?'inert':''}><h2>${title.split(' ').slice(0,-1).join(' ')} <em>${title.split(' ').pop()}</em></h2><p>${copy}</p><a href="${url}">${label} ↗</a></div>`).join('')}</div><div class="track">${stages.map(([,title],i)=>`<button aria-label="Go to ${title}">0${i+1} <span>${title}</span></button>`).join('')}<div class="line"><img src="assets/ship.webp" alt=""></div></div></div>`;
+document.querySelector('main').before(voyage);
+const scene=voyage.firstChild,slides=[...scene.querySelectorAll('.chapter')],pictures=[...scene.querySelectorAll('.frames img')],steps=[...scene.querySelectorAll('button')];
+const jump=document.createElement('a');jump.href='#voyage';jump.textContent='Voyage';hero.querySelector('nav div').prepend(jump);
+let paused=false,active=-1,scheduled=false;
+const clamp=n=>Math.max(0,Math.min(1,n));
+function choose(n){if(active===n)return;active=n;slides.forEach((el,i)=>{el.inert=i!==n;el.classList.toggle('current',i===n);pictures[i].classList.toggle('current',i===n);steps[i].setAttribute('aria-pressed',String(i===n))})}
+function paint(){scheduled=false;if(paused||reduced.matches)return;const rect=voyage.getBoundingClientRect(),p=clamp(-rect.top/Math.max(1,rect.height-scene.offsetHeight));choose(Math.min(2,Math.floor(p*3)));scene.style.setProperty('--progress',p);hero.style.setProperty('--offset',clamp(scrollY/hero.offsetHeight));const r=document.querySelector('.photo').getBoundingClientRect();document.querySelector('.photo').style.setProperty('--cross',clamp((innerHeight-r.top)/(innerHeight+r.height)))}
+function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(paint)}}
+steps.forEach((b,i)=>b.onclick=()=>{if(paused||reduced.matches){choose(i);scene.style.setProperty('--progress',i/2)}else scrollTo({top:scrollY+voyage.getBoundingClientRect().top+(voyage.offsetHeight-scene.offsetHeight)*(i+.5)/3,behavior:'smooth'})});
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('arrived');observer.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('main h2,.links a,.mosaic button,.photo').forEach((e,i)=>{e.classList.add('reveal');e.style.setProperty('--lag',`${i%3*65}ms`);observer.observe(e)});
+function mode(){document.body.classList.toggle('still',paused||reduced.matches);pause.textContent=paused?'Play':'Pause';pause.setAttribute('aria-pressed',String(paused));if(active<0)choose(0);schedule()}
+pause.onclick=()=>{paused=!paused;mode()};reduced.addEventListener('change',mode);addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);mode();
+})();
