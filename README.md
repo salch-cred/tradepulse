@@ -14,6 +14,10 @@ The 12 illustrative shipping photographs are from Pexels, not specific route loc
 
 Open `explorer.html#jobs`. Select a route before creating a quote. Enter whole-shipment charges and direct costs in one currency, to two decimals. Gross margin excludes unentered expenses. The customer PDF omits internal costs, contacts and notes. Job stages are manual. Export jobs separately: the unencrypted file includes contacts and costs, so keep it private. Browser storage is not a multi-user database. Test with `uv run --with playwright --with pymupdf python tools/test_jobs.py`.
 
+## Cost and payment review
+
+In Quotes & jobs select Review. Enter actual costs (blank = pending), a supplier invoice reference, customer due date in UTC and cumulative receipts. The review compares the current quote with actual costs. A repeated invoice reference across jobs is a warning, not proof of double billing. Review details are in private job backups, not customer quote PDFs. Reminder drafts are never sent automatically. Run `uv run --with playwright python tools/test_review.py`.
+
 ## Port calls
 
 Open `explorer.html#calls` to plan up to 500 calls in UTC. Names are manually entered; use consistent port and berth labels for overlap detection. Departed calls release the slot. Overdue indicators use your device clock, not AIS. Export a separate port plan before switching devices. This is not a booking or dispatch system.

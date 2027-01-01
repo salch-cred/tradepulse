@@ -1,0 +1,25 @@
+window.setupReviews=({fees,dialog,line,action,cash,sum,today,get,store})=>{
+ const box=dialog(`<form id=reviewForm><div class=row><h2>Cost & payment review</h2><button type=button class=right id=cancelAudit>Close</button></div><strong id=auditTitle></strong><p>Use the same currency as your quote. A blank cost is unknown. Enter 0 only if confirmed.</p><label>Supplier invoice reference<input maxlength=80 id=billRef></label><div class=prices><b>Item</b><b>Budget</b><b>Actual</b>${fees.map((f,i)=>`<span>${f}</span><span id=budget${i}></span><input type=number aria-label="Actual ${f}" min=0 max=999999999 step=.01 id=actual${i}>`).join('')}</div><div class=two><label>Customer due date · UTC<input type=date id=dueOn></label><label>Total received to date<input type=number min=0 step=.01 id=received required></label></div><output id=auditResult aria-live=polite></output><div class=row><button id=reminder type=button>Draft reminder</button><button id=saveAudit class="primary right">Save review</button></div><textarea hidden id=draft rows=6 readonly aria-label="Payment reminder"></textarea></form>`);
+ box.id='auditModal';box.classList.remove('jobDialog');
+ $('jobStats').insertAdjacentHTML('afterend','<div id=reviewQueue></div>');
+ let selected;
+ const clean=s=>s.trim().toUpperCase(),moneyInput=k=>Math.round($(k).valueAsNumber*100);
+ function read(){return {ref:$('billRef').value.trim(),due:$('dueOn').value,paid:moneyInput('received'),actual:fees.map((_,i)=>$('actual'+i).value===''?null:moneyInput('actual'+i))}}
+ function assess(j,a){const fmt=n=>cash(n,j.jobCurrency),balance=sum(j.sell)-a.paid,flags=[];
+ if(a.ref&&get().some(k=>k.id!==j.id&&k.review&&clean(k.review.ref)===clean(a.ref)))flags.push('Possible duplicate invoice reference');
+ if(balance>0&&a.due&&a.due<today())flags.push('Overdue · '+fmt(balance));
+ if(balance>0&&!a.due)flags.push('Missing due date');
+ a.actual.forEach((v,i)=>{if(v!==null&&v>j.buy[i])flags.push(`${fees[i]} over budget by ${fmt(v-j.buy[i])}`)});
+ const complete=!a.actual.includes(null),margin=sum(j.sell)-sum(a.actual);
+ if(!complete)flags.push('Incomplete costs');else if(margin<0)flags.push('Loss · '+fmt(-margin));
+ return {flags,balance,margin:complete?fmt(margin):'Pending',summary:`${balance===0?'Paid in full':'Balance '+fmt(balance)} · Gross margin ${complete?fmt(margin):'pending'}`}}
+ function update(){const el=$('auditResult');el.replaceChildren();$('draft').hidden=true;const a=read();$('reminder').disabled=true;if(!$('reviewForm').checkValidity()){el.textContent='Check amounts. Receipts cannot exceed the quote.';return}const r=assess(selected,a);line(el,'strong',r.summary);for(const s of r.flags)line(el,'div',s,'warn');$('reminder').disabled=!r.balance||!a.due}
+ function open(j){selected=j;text('auditTitle',`${j.clientName} · ${j.id} · ${j.jobCurrency}`);const a=j.review||{actual:[],ref:'',due:'',paid:0};$('received').max=sum(j.sell)/100;$('received').value=a.paid/100;$('dueOn').value=a.due;$('billRef').value=a.ref;fees.forEach((_,i)=>{text('budget'+i,(j.buy[i]/100).toFixed(2));$('actual'+i).value=a.actual[i]==null?'':a.actual[i]/100});update();box.showModal()}
+ $('reviewForm').oninput=update;$('cancelAudit').onclick=()=>box.close();$('reviewForm').onsubmit=e=>{e.preventDefault();const next={...selected,review:read()};store(get().map(j=>j===selected?next:j));if(get().includes(next))box.close()};
+ $('reminder').onclick=()=>{const a=read(),d=$('draft');d.hidden=false;d.value=`Hello ${selected.clientName},\n\nOur records show an outstanding balance of ${cash(sum(selected.sell)-a.paid,selected.jobCurrency)} for ${selected.id}, due ${a.due}. Could you confirm the payment date or share a payment reference if already settled?\n\nThank you.`;d.focus();d.select()};
+ function render(){const queue=$('reviewQueue');queue.replaceChildren();const list=get().filter(j=>j.review).map(j=>[j,assess(j,j.review)]).filter(([,r])=>r.flags.length).sort(([a],[b])=>(a.review.due||'9999').localeCompare(b.review.due||'9999'));if(!list.length)return;
+ const details=document.createElement('details');details.open=list.length<=4;line(details,'summary',`Needs attention · ${list.length} reviewed jobs`);queue.append(details);for(const [j,r] of list)action(details,j.clientName+' · '+j.id+' — '+r.flags.join(' · '),'warningJob',()=>open(j))}
+ function decorate(j,cost,ctrl){if(j.review)line(cost,'small',assess(j,j.review).summary);action(ctrl,'Review','auditJob',()=>open(j))}
+ function valid(j){const a=j.review;return a===undefined||!!(a&&typeof a.ref==='string'&&a.ref.length<=80&&typeof a.due==='string'&&(!a.due||(/^\d{4}-\d\d-\d\d$/.test(a.due)&&Number.isFinite(Date.parse(a.due))&&new Date(a.due).toISOString().slice(0,10)===a.due))&&Number.isSafeInteger(a.paid)&&a.paid>=0&&a.paid<=sum(j.sell)&&Array.isArray(a.actual)&&a.actual.length===4&&a.actual.every(v=>v===null||(Number.isSafeInteger(v)&&v>=0&&v<=99999999900)))}
+ return {render,decorate,valid};
+};
